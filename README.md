@@ -93,7 +93,7 @@ La cause exacte de l’absence de certains événements dans la vue initiale res
 - Les deux pare-feu sont hébergés sur le même PC physique : ils ne protègent pas contre une panne de cet hôte.
 - Les tests reposent sur un environnement de laboratoire et un jeu de données limité.
 - Les scores et les premiers résultats du modèle nécessitent une évaluation des faux positifs et des événements manqués.
-- Le projet n’est pas encore une solution SOC prête à être déployée en production.
+
 
 ## Suite du projet
 
