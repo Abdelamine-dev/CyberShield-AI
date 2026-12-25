@@ -15,6 +15,8 @@ Ce projet personnel est développé progressivement dans le cadre de mon parcour
 
 ## Architecture du laboratoire
 
+![Architecture du laboratoire CyberShield AI](architecture.png) 
+
 Le laboratoire fonctionne avec des machines virtuelles VMware Workstation.
 
 | Composant | Rôle dans le projet |
