@@ -101,7 +101,7 @@ La cause exacte de l’absence de certains événements dans la vue initiale res
 
 - Fiabiliser et vérifier la collecte des journaux Windows.
 - Compléter les tests de segmentation et de filtrage réseau.
-- Publier les scripts Python et leur documentation.
+- Compléter la documentation d’utilisation des quatre scripts Python publiés dans le dossier scripts.
 - Évaluer séparément le classement par règles et la détection d’anomalies.
 - Étudier la réintégration des résultats dans Wazuh.
 - Expérimenter des réponses contrôlées avec validation humaine.
