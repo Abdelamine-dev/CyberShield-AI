@@ -80,7 +80,84 @@ Le traitement par règles a classé **125 alertes dans la catégorie Critique**.
 
 Une étape distincte expérimente **Isolation Forest** pour signaler des événements atypiques. La priorité calculée par règles et le résultat du modèle sont deux informations différentes : une anomalie n’est pas automatiquement une attaque confirmée.
 
-Les scripts sont utilisés dans le laboratoire mais ne sont pas encore publiés dans ce dépôt. Leurs commandes d’installation et d’exécution seront documentées lors de leur ajout.
+### Scripts Python
+
+Les quatre scripts sont disponibles dans le dossier `scripts` :
+
+| Script | Fonction |
+| --- | --- |
+| `collect_alerts.py` | Collecter les alertes depuis l’indexer Wazuh et les enregistrer en CSV |
+| `score_alerts.py` | Attribuer une priorité selon la gravité, les échecs répétés et les tags MITRE ATT&CK |
+| `build_dashboard.py` | Générer un tableau de bord HTML à partir des alertes priorisées |
+| `isolation_forest.py` | Expérimenter la détection d’anomalies avec Isolation Forest |
+
+### Installation
+
+Les commandes suivantes sont à exécuter sur Ubuntu, depuis la racine du dépôt.
+
+Créer un environnement Python et installer les dépendances :
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pandas requests numpy scikit-learn
+```
+
+Si le module `venv` est absent :
+
+```bash
+sudo apt install python3-venv
+```
+
+### Connexion à Wazuh
+
+Configurer l’adresse de l’indexer et les identifiants d’un compte autorisé à lire les alertes :
+
+```bash
+export WAZUH_INDEXER="https://IP_DU_WAZUH:9200"
+export WAZUH_USER="UTILISATEUR_WAZUH"
+read -rsp "Mot de passe Wazuh : " WAZUH_PASSWORD
+echo
+export WAZUH_PASSWORD
+```
+
+Remplacer les valeurs d’exemple par celles du laboratoire. Le mot de passe saisi reste masqué et ne doit pas être ajouté au dépôt.
+
+Dans sa version actuelle, le collecteur désactive la vérification du certificat TLS pour le laboratoire. Une utilisation hors laboratoire nécessite de configurer la vérification du certificat.
+
+### Exécution
+
+Collecter les alertes des dernières 48 heures :
+
+```bash
+python scripts/collect_alerts.py --heures 48 --sortie alerts.csv
+```
+
+Calculer leur priorité :
+
+```bash
+python scripts/score_alerts.py --entree alerts.csv --sortie alerts_scored.csv
+```
+
+Générer le tableau de bord :
+
+```bash
+python scripts/build_dashboard.py --entree alerts_scored.csv --sortie dashboard.html
+```
+
+Ouvrir ensuite `dashboard.html` dans un navigateur. Ce tableau de bord présente le classement par règles.
+
+Exécuter séparément la détection d’anomalies :
+
+```bash
+python scripts/isolation_forest.py --entree alerts_scored.csv --sortie alerts_ia.csv
+```
+
+Le modèle est entraîné et appliqué sur les données du même fichier. Le paramètre de contamination vaut `0.02` par défaut et sert à fixer le seuil de détection ; il ne mesure pas la proportion réelle d’attaques.
+
+Le score d’anomalie est relatif au lot analysé et ne représente pas une probabilité d’attaque. Les résultats nécessitent une analyse humaine.
+
+Les fichiers CSV produits peuvent contenir des informations du laboratoire : comptes, adresses IP et événements de sécurité. Ils ne sont pas destinés à être publiés tels quels.
 
 ## Difficultés rencontrées
 
@@ -101,7 +178,7 @@ La cause exacte de l’absence de certains événements dans la vue initiale res
 
 - Fiabiliser et vérifier la collecte des journaux Windows.
 - Compléter les tests de segmentation et de filtrage réseau.
-- Compléter la documentation d’utilisation des quatre scripts Python publiés dans le dossier scripts.
+- Maintenir la documentation et améliorer la robustesse des quatre scripts Python.
 - Évaluer séparément le classement par règles et la détection d’anomalies.
 - Étudier la réintégration des résultats dans Wazuh.
 - Expérimenter des réponses contrôlées avec validation humaine.
