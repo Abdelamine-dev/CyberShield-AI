@@ -107,8 +107,10 @@ La cause exacte de l’absence de certains événements dans la vue initiale res
 - Expérimenter des réponses contrôlées avec validation humaine.
 
 ## Documentation
+Le rapport présente l’architecture, les configurations, les tests et les résultats du laboratoire.
 
-Un rapport détaillé rassemble l’architecture, les configurations, les captures et les résultats des tests. Il sera ajouté au dépôt dans un dossier `docs/`, avec les illustrations utiles dans `images/`.
+[Consulter le rapport complet CyberShield AI](CyberShield_AI_Final.pdf)
+
 
 ## Auteur
 
